@@ -1,0 +1,37 @@
+Train:
+    batch_size: 64
+    learning_rate: 0.0001
+    attack_lr: 0.005
+    num_epochs: 100
+    warmup: 10
+    gpuid: '1'
+    surrogate_name: PatchTST
+    model_name: PatchTST
+    dataset: ieee33_pv_33
+    extra_atk_ratio: 0.3
+    pattern_type: cone
+    trigger_len: 4
+    pattern_len: 7
+    bef_tgr_len: 6
+    lam_norm: 0.05
+    alpha_s: 0.3  # spatial_poison_rate
+    alpha_t: 0.08  # temporal_poison_rate
+    epsilon: 0.2
+    hidden_dim: 64  # hidden_dim for the trigger generator
+
+    seq_len: 288
+    pred_len: 96
+    points_per_day: 96
+    day_aligned: true
+
+    date_col: date
+    target_col: OT
+    train_ratio: 0.8
+
+    use_trigger_locator: true
+    target_start_in_pred: 28
+    multi_trigger: True
+    max_trigger_segments: 3
+    min_segment_gap: 12
+    multi_peak_ratio: 0.7
+
